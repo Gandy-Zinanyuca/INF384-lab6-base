@@ -11,6 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Se necesita el historial completo para que gitleaks analice todos los commits.
+          fetch-depth: 0
+
+      # ── Gate 1: Detección de secretos ──────────────────────────────────────
+      # Analiza el historial completo y los archivos actuales.
+      # Falla el pipeline si se detectan credenciales reales (exit-code != 0).
+      - name: Detectar secretos con Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # GITLEAKS_LICENSE no es necesario para repositorios públicos o de código abierto.
+        with:
+          config-path: .gitleaks.toml
 
       - uses: actions/setup-node@v4
         with:
@@ -20,5 +34,22 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Ejecutar pruebas
-        run: npm test
+      # ── Gate 2: Auditoría de dependencias de producción ───────────────────
+      # Falla si hay vulnerabilidades de severidad alta o crítica en producción.
+      - name: Auditar dependencias de producción
+        run: npm audit --omit=dev --audit-level=high
+
+      # ── Gate 3: Pruebas con cobertura de líneas >= 80 % ───────────────────
+      # Jest fallará el pipeline si la cobertura cae por debajo del umbral
+      # configurado en jest.config.js (coverageThreshold: { global: { lines: 80 } }).
+      - name: Ejecutar pruebas con cobertura
+        run: npm test -- --coverage
+
+      # Guardar el reporte de cobertura como evidencia del pipeline.
+      - name: Subir reporte de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 14

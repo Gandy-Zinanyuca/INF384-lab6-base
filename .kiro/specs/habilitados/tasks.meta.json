@@ -1,0 +1,150 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Configurar el nuevo servicio": [
+      {
+        "executionId": "29e4b256-dd7b-4970-8cbe-30f956fb7675",
+        "chatSessionId": "sess_5e5a4627-240f-47f0-815f-9ff93a38f812",
+        "timestamp": 1795732403649
+      },
+      {
+        "executionId": "3b8da184-51f4-4bf4-9217-b247cdfbea8a",
+        "chatSessionId": "sess_ea797e29-db55-418a-80fe-aae22f7c73f2",
+        "timestamp": 1795732432911
+      },
+      {
+        "executionId": "3b8da184-51f4-4bf4-9217-b247cdfbea8a",
+        "chatSessionId": "sess_ea797e29-db55-418a-80fe-aae22f7c73f2",
+        "timestamp": 1795732621648
+      },
+      {
+        "executionId": "3479b1d0-e434-4cc6-83a2-c2fdf718402a",
+        "chatSessionId": "sess_3f9f886d-624c-4cd4-9d71-bede4a90d2ff",
+        "timestamp": 1795734227851
+      },
+      {
+        "executionId": "3479b1d0-e434-4cc6-83a2-c2fdf718402a",
+        "chatSessionId": "sess_3f9f886d-624c-4cd4-9d71-bede4a90d2ff",
+        "timestamp": 1795734296114
+      }
+    ],
+    "2. Implementar el servicio de consulta de cursos": [
+      {
+        "executionId": "22475bea-7477-4933-aa06-5683a0f62550",
+        "chatSessionId": "sess_a0020b17-4be3-4845-8756-9f54c3f65dd3",
+        "timestamp": 1795732661026
+      }
+    ],
+    "2. Integrar la API de consulta de cursos existente": [
+      {
+        "executionId": "5aeb424b-6bb7-4189-b162-a765e0eb5739",
+        "chatSessionId": "sess_7c74007b-5432-4f1c-9a0c-94ec6ceda9be",
+        "timestamp": 1795732793213
+      },
+      {
+        "executionId": "5aeb424b-6bb7-4189-b162-a765e0eb5739",
+        "chatSessionId": "sess_7c74007b-5432-4f1c-9a0c-94ec6ceda9be",
+        "timestamp": 1795732859082
+      },
+      {
+        "executionId": "0da28545-0a0a-4532-8d53-20e6143456df",
+        "chatSessionId": "sess_d1b4dda0-28b4-4755-8ce0-4a7de3a04674",
+        "timestamp": 1795734397828
+      },
+      {
+        "executionId": "0da28545-0a0a-4532-8d53-20e6143456df",
+        "chatSessionId": "sess_d1b4dda0-28b4-4755-8ce0-4a7de3a04674",
+        "timestamp": 1795734459102
+      }
+    ],
+    "3. Implementar `POST /habilitados`": [
+      {
+        "executionId": "9fa73c77-7bc7-44e5-8df6-b17d222091d7",
+        "chatSessionId": "sess_b96e0959-7a36-4211-a45a-21e7f2194ee1",
+        "timestamp": 1795732888451
+      },
+      {
+        "executionId": "9fa73c77-7bc7-44e5-8df6-b17d222091d7",
+        "chatSessionId": "sess_b96e0959-7a36-4211-a45a-21e7f2194ee1",
+        "timestamp": 1795732968537
+      },
+      {
+        "executionId": "ab9fd1e0-73e9-4c05-9fbc-b8f9b16887bc",
+        "chatSessionId": "sess_77dba41b-093a-4ba5-b09e-07b97d4fa755",
+        "timestamp": 1795734494612
+      },
+      {
+        "executionId": "ab9fd1e0-73e9-4c05-9fbc-b8f9b16887bc",
+        "chatSessionId": "sess_77dba41b-093a-4ba5-b09e-07b97d4fa755",
+        "timestamp": 1795734576887
+      }
+    ],
+    "4. Implementar el manejo de errores": [
+      {
+        "executionId": "d659a396-25e6-4199-b4e2-1c88d3bcfc78",
+        "chatSessionId": "sess_398b7ff5-65e2-40e9-8f61-343ee1764c4c",
+        "timestamp": 1795732981990
+      }
+    ],
+    "4. Implementar el manejo seguro de errores y entradas": [
+      {
+        "executionId": "0fed0c1a-d232-4ba9-8bcf-f5c3b84ce64a",
+        "chatSessionId": "sess_d38cda7b-4220-44c9-ae2a-723a014a3883",
+        "timestamp": 1795734630244
+      },
+      {
+        "executionId": "0fed0c1a-d232-4ba9-8bcf-f5c3b84ce64a",
+        "chatSessionId": "sess_d38cda7b-4220-44c9-ae2a-723a014a3883",
+        "timestamp": 1795734703631
+      }
+    ],
+    "5. Configurar la aplicación y montar las rutas": [
+      {
+        "executionId": "70563b99-f8f3-40ff-bc93-5cef9e3c94ad",
+        "chatSessionId": "sess_567223bf-40f0-4019-8d15-926866fe6524",
+        "timestamp": 1795734778397
+      },
+      {
+        "executionId": "70563b99-f8f3-40ff-bc93-5cef9e3c94ad",
+        "chatSessionId": "sess_567223bf-40f0-4019-8d15-926866fe6524",
+        "timestamp": 1795734908944
+      }
+    ],
+    "6. Ejecutar pruebas de integración": [
+      {
+        "executionId": "bbbb50e5-2bbe-43df-8bb7-f8cb8da66e28",
+        "chatSessionId": "sess_d8df78d0-92d2-4a31-b7df-079c3a4800b1",
+        "timestamp": 1795735587735
+      },
+      {
+        "executionId": "bbbb50e5-2bbe-43df-8bb7-f8cb8da66e28",
+        "chatSessionId": "sess_d8df78d0-92d2-4a31-b7df-079c3a4800b1",
+        "timestamp": 1795735843422
+      }
+    ],
+    "7. Verificar la seguridad del endpoint": [
+      {
+        "executionId": "d8bfe8fb-1fc9-45ba-8b9a-ea3c8d5d3d5b",
+        "chatSessionId": "sess_8c1b64af-cbe9-49c9-bcab-6542143f405e",
+        "timestamp": 1795735874116
+      },
+      {
+        "executionId": "d8bfe8fb-1fc9-45ba-8b9a-ea3c8d5d3d5b",
+        "chatSessionId": "sess_8c1b64af-cbe9-49c9-bcab-6542143f405e",
+        "timestamp": 1795736182434
+      }
+    ],
+    "8. Verificar calidad y seguridad del repositorio": [
+      {
+        "executionId": "e37e119e-df7a-4ae8-8ac3-7d46309ab2a8",
+        "chatSessionId": "sess_7eb80e17-6c0c-4fe2-88a5-5000d26c3294",
+        "timestamp": 1795736250835
+      },
+      {
+        "executionId": "e37e119e-df7a-4ae8-8ac3-7d46309ab2a8",
+        "chatSessionId": "sess_7eb80e17-6c0c-4fe2-88a5-5000d26c3294",
+        "timestamp": 1795736845508
+      }
+    ]
+  }
+}

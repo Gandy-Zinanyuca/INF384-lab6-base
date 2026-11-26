@@ -1,0 +1,17 @@
+# Configuración de Gitleaks para el repositorio malla-inf.
+# Las entradas de allowlist se usan para suprimir falsos positivos conocidos
+# (valores de ejemplo en archivos de configuración de muestra).
+
+title = "malla-inf gitleaks config"
+
+[allowlist]
+  description = "Claves de ejemplo declaradas en archivos de muestra no productivos"
+  regexes = [
+    # Valor fijo en config/ejemplo.env — no es una credencial real de producción.
+    "Q7mZk2Rv9XpL4tWc8NbJ3hYf6GsD1aEu",
+    # Placeholder que sustituye al valor anterior.
+    "REEMPLAZAR_CON_API_KEY_REAL",
+  ]
+  paths = [
+    "config/ejemplo.env",
+  ]
