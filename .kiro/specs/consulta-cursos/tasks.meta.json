@@ -1,0 +1,41 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Implementar `GET /cursos` con filtro por ciclo": [
+      {
+        "executionId": "07ff521a-bd71-4913-9340-1f8ef85dbcce",
+        "chatSessionId": "sess_6bb8d7a8-66e8-4f6a-844d-5bef372b347d",
+        "timestamp": 1795730333201
+      },
+      {
+        "executionId": "07ff521a-bd71-4913-9340-1f8ef85dbcce",
+        "chatSessionId": "sess_6bb8d7a8-66e8-4f6a-844d-5bef372b347d",
+        "timestamp": 1795730597886
+      }
+    ],
+    "2. Implementar `GET /cursos/:codigo`": [
+      {
+        "executionId": "f6443df4-fbec-42ad-8d8a-c2d08006298e",
+        "chatSessionId": "sess_9e056aa5-4113-46d6-b1d3-405816f2b62f",
+        "timestamp": 1795730632336
+      },
+      {
+        "executionId": "f6443df4-fbec-42ad-8d8a-c2d08006298e",
+        "chatSessionId": "sess_9e056aa5-4113-46d6-b1d3-405816f2b62f",
+        "timestamp": 1795730699770
+      }
+    ],
+    "3. Middleware de manejo de errores": [
+      {
+        "executionId": "11f4b439-8699-42f1-bcf4-f42c81585705",
+        "chatSessionId": "sess_283d5e87-5062-4ac6-861a-db378b974e4e",
+        "timestamp": 1795730821071
+      },
+      {
+        "executionId": "11f4b439-8699-42f1-bcf4-f42c81585705",
+        "chatSessionId": "sess_283d5e87-5062-4ac6-861a-db378b974e4e",
+        "timestamp": 1795731376945
+      }
+    ]
+  }
+}
