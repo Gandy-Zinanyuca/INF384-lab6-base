@@ -1,14 +1,35 @@
 # Trazabilidad
 
-## Requisito → gate → evidencia
+## Evidencias principales
 
-| Requisito | Gate (herramienta y umbral) | Bloquea / avisa | Etapa | Run fallido | Run corregido |
-| --- | --- | --- | --- | --- | --- |
-| | | | | | |
+- Repositorio: https://github.com/Gandy-Zinanyuca/INF384-lab6-base
+- Commit corregido: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/commit/0271aae
+- Run principal corregido: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/actions/runs/45914461496
+- Artifact de cobertura: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/actions/runs/45914461496/artifacts/15161402416
+- Pipeline antes de la corrección: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/commit/562035d
 
-## Cambios a la propuesta de Kiro
+Los enlaces que corresponden a tests funcionan como evidencia de falla antes de la corrección: muestran el nombre del test que reproducía el hallazgo. Para los gates, el umbral se verifica directamente en `.github/workflows/ci.yml`. No se registró un run fallido deliberado para SCA, secretos o cobertura; por ello se indica explícitamente en la tabla.
 
-| Documento | Qué propuso Kiro | Qué cambiaste | Por qué |
+## Requisito → gate o test → evidencia
+
+| Requisito | Verificación | Evidencia antes de la corrección | Evidencia después de la corrección | Gate bloquea/avisa y etapa |
+| --- | --- | --- | --- | --- |
+| 4.1 — Listas mayores a 1000: HTTP 413 sin procesar el resto | Tests: `responde 413 cuando aprobados tiene más de 1000 elementos`, `responde 413 cuando aprobados tiene exactamente 1001 elementos`, `responde 413 en menos de 1 segundo con 5000 códigos` | Nombre del test que reproduce el prototipo previo: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/blob/0271aae/tests/habilitados.test.js#L402-L424 y https://github.com/Gandy-Zinanyuca/INF384-lab6-base/blob/0271aae/tests/habilitados.test.js#L615-L626. | Run verde: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/actions/runs/45914461496 | Test; bloquea la aceptación si falla. La ruta rechaza antes de consultar la API. |
+| 4.2 — Código inválido: HTTP 400 con mensaje seguro | Tests: `responde 400 sin reflejar el valor cuando el código tiene caracteres inválidos`, `responde 400 cuando aprobados contiene una cadena vacía`, `responde 400 cuando un código excede 20 caracteres` | Nombre del test que reproduce `1INF30<script>`: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/blob/0271aae/tests/habilitados.test.js#L442-L476 | Run verde: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/actions/runs/45914461496 | Test; bloquea la aceptación si falla. Validación antes de llamar a la API. |
+| 4.3 — `aprobados` como texto: HTTP 400, sin resultados | Test: `responde 400 y no devuelve cursos cuando aprobados es una cadena de texto` | Test que reproduce el hallazgo: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/blob/0271aae/tests/habilitados.test.js#L478-L490 | Run verde: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/actions/runs/45914461496 | Test; bloquea la aceptación si falla. Validación antes de calcular cursos. |
+| 4.4 — Errores sin rutas ni stack traces | Test: `las respuestas de error no exponen rutas absolutas ni stack traces` | Test que reproduce la exposición del prototipo: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/blob/0271aae/tests/habilitados.test.js#L492-L508 | Run verde: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/actions/runs/45914461496 | Test; bloquea la aceptación si falla. Respuesta genérica de Express/middleware. |
+| 5.1 — Solicitudes inválidas: respuesta menor a 1 segundo | Tests: `responde 413 en menos de 1 segundo con 5000 códigos`, `responde 400 en menos de 1 segundo con código inválido` | Pruebas temporales que reproducen las demoras: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/blob/0271aae/tests/habilitados.test.js#L615-L640 | Run verde: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/actions/runs/45914461496 | Test; bloquea la aceptación si falla. Validación rápida antes de consultar la API. |
+| 6.1 — Sin vulnerabilidades altas o críticas en dependencias de producción | Gate SCA: `npm audit --omit=dev --audit-level=high` | No se registró un run deliberadamente fallido con una vulnerabilidad introducida. El pipeline anterior a la corrección está disponible en el commit: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/commit/562035d | Run verde que ejecutó el gate: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/actions/runs/45914461496 | Bloquea el pipeline después de `npm ci` y antes de las pruebas. Umbral: cero vulnerabilidades altas o críticas. |
+| 6.2 — Sin secretos reales versionados | Gate Gitleaks sobre archivos actuales e historial completo | No se registró un run deliberadamente fallido con un secreto. No existe `.gitleaksignore`; la revisión usa Gitleaks y `.gitleaks.toml` como allowlist documentada: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/blob/0271aae/.gitleaks.toml | Run verde: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/actions/runs/45914461496 | Bloquea el pipeline antes de instalar dependencias y ejecutar pruebas. Umbral: cero secretos reales. |
+| 6.3 — Cobertura de líneas mínima del 80 % | Gate Jest: `coverageThreshold.global.lines = 80` | No se registró un run deliberadamente fallido con cobertura menor al umbral. Configuración: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/blob/0271aae/jest.config.js | Run verde y reporte: https://github.com/Gandy-Zinanyuca/INF384-lab6-base/actions/runs/45914461496/artifacts/15161402416 | Bloquea el pipeline después de las pruebas de integración/unitarias. Umbral: líneas >= 80 %. |
+
+## Cambios concretos a la propuesta de Kiro
+
+| Documento | Qué propuso Kiro | Qué cambié | Por qué |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| requirements.md y tasks.md | Propuso documentar explícitamente el caso de los 27 cursos, incluidos códigos y cursos específicos en los criterios o tareas. | Eliminé el requisito/casos específicos de 27 cursos y dejé únicamente reglas generales verificables de habilitación. | El pedido pide que el comportamiento se implemente, pero hacer el ejemplo parte explícita del spec filtraba datos concretos innecesarios y hacía menos reutilizable el criterio. |
+| ci.yml y design.md | Propuso documentar y ejecutar los controles de calidad, pero inicialmente no separaba claramente el gate de secretos del gate SCA ni su ubicación exacta. | Separé Gitleaks y `npm audit --omit=dev --audit-level=high` como gates distintos, con umbral, bloqueante, etapa y razón en `design.md`. | Permite identificar cuál control falló, cumple E3 con dos gates independientes y evita mezclar dependencias con exposición de secretos. |
+
+## Decisión sobre el run fallido
+
+No se inventó un run fallido. Los requisitos que se verifican por tests tienen nombres de tests concretos que reprodujeron los hallazgos antes de la corrección. Para los gates de política —SCA, secretos y cobertura— el run registrado con el commit `0271aae` quedó verde. Si se requiere dejar constancia visual de un gate rojo, el proceso válido consiste en introducir deliberadamente una vulnerabilidad, un secreto falso controlado o reducir temporalmente la cobertura, ejecutar el pipeline, guardar el enlace del run rojo y revertir la condición. No se realizó esa modificación deliberada para no incorporar vulnerabilidades o credenciales reales al repositorio.
